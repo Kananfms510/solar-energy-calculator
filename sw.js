@@ -1,16 +1,26 @@
 
-const CACHE_NAME = "solar-pro-v2.0";
+const CACHE_NAME = "solar-pro-v3.0";
 
 const FILES = [
   "./",
   "./index.html",
-  "./manifest.json"
+  "./style.css",
+  "./app.js",
+  "./manifest.json",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(FILES))
+      .then(cache =>
+        cache.addAll(
+          FILES.map(file =>
+            new Request(file, { cache: "reload" })
+          )
+        )
+      )
       .then(() => self.skipWaiting())
   );
 });
@@ -42,32 +52,47 @@ self.addEventListener("fetch", event => {
   }
 
   event.respondWith(
-    fetch(request)
-      .then(response => {
-        if (response.ok) {
-          const copy = response.clone();
+    caches.open(CACHE_NAME).then(async cache => {
 
-          event.waitUntil(
-            caches.open(CACHE_NAME)
-              .then(cache => cache.put(request, copy))
-          );
+      if (request.mode === "navigate") {
+        try {
+          const response = await fetch(request);
+
+          if (response.ok) {
+            await cache.put(request, response.clone());
+            return response;
+          }
+        } catch (error) {
+          console.log("Offline mode");
+        }
+
+        return (
+          await cache.match("./index.html") ||
+          new Response("Offline", { status: 503 })
+        );
+      }
+
+      const cached = await cache.match(request);
+
+      if (cached) {
+        return cached;
+      }
+
+      try {
+        const response = await fetch(request);
+
+        if (response.ok) {
+          await cache.put(request, response.clone());
         }
 
         return response;
-      })
-      .catch(async () => {
-        const cached = await caches.match(request);
 
-        if (cached) return cached;
-
-        if (request.mode === "navigate") {
-          const page = await caches.match("./index.html");
-          if (page) return page;
-        }
-
+      } catch (error) {
         return new Response("Offline", {
           status: 503
         });
-      })
+      }
+
+    })
   );
 });
