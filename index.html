@@ -1,7 +1,8 @@
 
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head>
+<head> 
+  <link rel="manifest" href="./manifest.json">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102b26">
@@ -500,6 +501,11 @@ addDevice();
 translate();
 calculate();
 </script>
-
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js")
+    .catch(console.error);
+}
+</script>
 </body>
 </html>
