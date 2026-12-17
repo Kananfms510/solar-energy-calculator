@@ -1,1 +1,324 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b26">
+<title>Solar Energy Calculator</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #eef5f1;
+  color: #17352b;
+}
+header {
+  background: #102b26;
+  color: white;
+  padding: 25px 15px;
+  text-align: center;
+}
+header h1 {
+  font-size: 25px;
+}
+header p {
+  color: #a7d7bd;
+}
+.container {
+  max-width: 700px;
+  margin: auto;
+  padding: 15px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  margin-bottom: 15px;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px #0000000a;
+}
+label {
+  display: block;
+  margin: 10px 0 5px;
+}
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccdcd3;
+  border-radius: 9px;
+  font-size: 16px;
+}
+button {
+  border: none;
+  padding: 13px;
+  border-radius: 10px;
+  background: #16834b;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+.full {
+  width: 100%;
+  margin-top: 15px;
+}
+.language {
+  background: #ffffff20;
+}
+.device {
+  border: 1px solid #dbe8df;
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.remove {
+  background: #b83d3d;
+  margin-top: 10px;
+}
+.result {
+  background: #102b26;
+  color: white;
+}
+.value {
+  color: #86efac;
+  font-size: 30px;
+  font-weight: bold;
+}
+small {
+  line-height: 1.6;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #64756b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div style="font-size:48px">☀️</div>
+  <h1 id="title">حاسبة الطاقة الشمسية</h1>
+  <p>Solar Energy Calculator</p>
+  <button class="language" onclick="changeLanguage()" id="langButton">
+    English
+  </button>
+</header>
+
+<main class="container">
+
+  <section class="card">
+    <h2 id="deviceTitle">الأجهزة الكهربائية</h2>
+    <div id="devices"></div>
+    <button class="full" onclick="addDevice()" id="addButton">
+      + إضافة جهاز
+    </button>
+  </section>
+
+  <section class="card">
+    <h2 id="settingsTitle">إعدادات الطاقة الشمسية</h2>
+
+    <label id="sunLabel">ساعات الشمس الفعالة</label>
+    <input type="number" id="sunHours"
+      value="5" min="0.1" max="24" step="0.1">
+
+    <button class="full" onclick="calculate()" id="calcButton">
+      احسب الاستهلاك
+    </button>
+  </section>
+
+  <section class="card result">
+    <h2 id="resultTitle">نتائج الحساب</h2>
+
+    <p id="dailyLabel">الاستهلاك اليومي</p>
+    <div class="value" id="daily">0 kWh</div>
+
+    <p id="monthlyLabel">الاستهلاك الشهري</p>
+    <div class="value" id="monthly">0 kWh</div>
+
+    <p id="powerLabel">إجمالي قدرة الأجهزة</p>
+    <div class="value" id="power">0 W</div>
+
+    <p id="solarLabel">القدرة الشمسية التقديرية</p>
+    <div class="value" id="solar">0 W</div>
+
+    <p><small id="note">
+      النتائج تقديرية بافتراض كفاءة 80%.
+      ليست تصميماً كهربائياً معتمداً.
+    </small></p>
+  </section>
+
+</main>
+
+<footer>Solar Energy Calculator © 2026</footer>
+
+<script>
+let lang = "ar";
+
+const translations = {
+  ar: {
+    title: "حاسبة الطاقة الشمسية",
+    langButton: "English",
+    deviceTitle: "الأجهزة الكهربائية",
+    addButton: "+ إضافة جهاز",
+    settingsTitle: "إعدادات الطاقة الشمسية",
+    sunLabel: "ساعات الشمس الفعالة",
+    calcButton: "احسب الاستهلاك",
+    resultTitle: "نتائج الحساب",
+    dailyLabel: "الاستهلاك اليومي",
+    monthlyLabel: "الاستهلاك الشهري",
+    powerLabel: "إجمالي قدرة الأجهزة",
+    solarLabel: "القدرة الشمسية التقديرية",
+    name: "اسم الجهاز",
+    watts: "الواط",
+    quantity: "العدد",
+    hours: "الساعات",
+    remove: "حذف",
+    note: "النتائج تقديرية بافتراض كفاءة 80%. ليست تصميماً كهربائياً معتمداً.",
+    error: "يرجى إدخال قيم صحيحة."
+  },
+  en: {
+    title: "Solar Energy Calculator",
+    langButton: "العربية",
+    deviceTitle: "Electrical Appliances",
+    addButton: "+ Add Appliance",
+    settingsTitle: "Solar Settings",
+    sunLabel: "Peak Sun Hours",
+    calcButton: "Calculate Consumption",
+    resultTitle: "Calculation Results",
+    dailyLabel: "Daily Consumption",
+    monthlyLabel: "Monthly Consumption",
+    powerLabel: "Total Connected Load",
+    solarLabel: "Estimated Solar Capacity",
+    name: "Appliance Name",
+    watts: "Watts",
+    quantity: "Quantity",
+    hours: "Hours",
+    remove: "Remove",
+    note: "Estimates assume 80% efficiency. Not a certified electrical design.",
+    error: "Please enter valid values."
+  }
+};
+
+function addDevice() {
+  const t = translations[lang];
+  const div = document.createElement("div");
+  div.className = "device";
+
+  div.innerHTML = `
+    <label data-text="name">${t.name}</label>
+    <input type="text" class="name">
+
+    <div class="fields">
+      <div>
+        <label data-text="watts">${t.watts}</label>
+        <input type="number" class="watts"
+          value="100" min="0">
+      </div>
+      <div>
+        <label data-text="quantity">${t.quantity}</label>
+        <input type="number" class="quantity"
+          value="1" min="1" step="1">
+      </div>
+      <div>
+        <label data-text="hours">${t.hours}</label>
+        <input type="number" class="hours"
+          value="1" min="0" max="24" step="0.1">
+      </div>
+    </div>
+
+    <button class="remove" data-text="remove"
+      onclick="this.parentElement.remove(); calculate(false)">
+      ${t.remove}
+    </button>
+  `;
+
+  document.getElementById("devices").appendChild(div);
+  calculate(false);
+}
+
+function calculate(showError = true) {
+  let energy = 0;
+  let power = 0;
+
+  const inputs = document.querySelectorAll(
+    'input[type="number"]'
+  );
+
+  for (const input of inputs) {
+    if (input.value === "" ||
+        !input.checkValidity() ||
+        !Number.isFinite(Number(input.value))) {
+      ["daily", "monthly", "power", "solar"]
+        .forEach(id => {
+          document.getElementById(id).textContent = "—";
+        });
+      if (showError) alert(translations[lang].error);
+      return;
+    }
+  }
+
+  document.querySelectorAll(".device").forEach(device => {
+    const watts = Number(device.querySelector(".watts").value);
+    const qty = Number(device.querySelector(".quantity").value);
+    const hours = Number(device.querySelector(".hours").value);
+
+    power += watts * qty;
+    energy += watts * qty * hours;
+  });
+
+  const sun = Number(document.getElementById("sunHours").value);
+  const solar = energy / (sun * 0.8);
+
+  document.getElementById("daily").textContent =
+    (energy / 1000).toFixed(2) + " kWh";
+
+  document.getElementById("monthly").textContent =
+    (energy * 30 / 1000).toFixed(2) + " kWh";
+
+  document.getElementById("power").textContent =
+    power.toFixed(0) + " W";
+
+  document.getElementById("solar").textContent =
+    Math.ceil(solar) + " W";
+}
+
+function changeLanguage() {
+  lang = lang === "ar" ? "en" : "ar";
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir =
+    lang === "ar" ? "rtl" : "ltr";
+
+  const t = translations[lang];
+
+  Object.keys(t).forEach(key => {
+    const element = document.getElementById(key);
+    if (element) element.textContent = t[key];
+  });
+
+  document.querySelectorAll("[data-text]").forEach(element => {
+    element.textContent = t[element.dataset.text];
+  });
+}
+
+document.addEventListener("input", event => {
+  if (event.target.type === "number") {
+    calculate(false);
+  }
+});
+
+addDevice();
+</script>
+
+</body>
+</html>
