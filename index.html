@@ -1,511 +1,580 @@
 
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head> 
-  <link rel="manifest" href="./manifest.json">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102b26">
-<title>Solar Energy Pro</title>
 
-<style>
-*{box-sizing:border-box}
-:root{
-  --bg:#eef5f1;
-  --card:#fff;
-  --text:#17352b;
-  --border:#cdded4;
-}
-body.dark{
-  --bg:#091c18;
-  --card:#17332c;
-  --text:#e9fff3;
-  --border:#36594b;
-}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-}
-header{
-  background:#102b26;
-  color:white;
-  padding:25px 15px;
-  text-align:center;
-}
-header h1{font-size:26px}
-header p{color:#a7d7bd}
-main{
-  max-width:800px;
-  margin:auto;
-  padding:15px;
-}
-.card{
-  background:var(--card);
-  border-radius:18px;
-  padding:18px;
-  margin-bottom:15px;
-  box-shadow:0 4px 15px #0000000a;
-}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-}
-.fields{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:8px;
-}
-label{
-  display:block;
-  margin:12px 0 6px;
-  font-size:14px;
-}
-input,select{
-  width:100%;
-  padding:12px;
-  border:1px solid var(--border);
-  border-radius:9px;
-  background:var(--card);
-  color:var(--text);
-  font-size:16px;
-}
-button{
-  border:0;
-  border-radius:10px;
-  padding:13px;
-  background:#16834b;
-  color:white;
-  font-size:16px;
-  cursor:pointer;
-}
-.full{
-  width:100%;
-  margin-top:12px;
-}
-.secondary{background:#ffffff20}
-.remove{
-  background:#b83d3d;
-  margin-top:12px;
-}
-.device{
-  padding:12px;
-  border:1px solid var(--border);
-  border-radius:12px;
-  margin-bottom:12px;
-}
-.result{
-  background:#102b26;
-  color:white;
-}
-.tile{
-  background:#ffffff12;
-  padding:14px;
-  border-radius:12px;
-}
-.value{
-  color:#86efac;
-  font-size:23px;
-  font-weight:bold;
-  margin-top:10px;
-  overflow-wrap:anywhere;
-}
-small{line-height:1.7}
-footer{
-  text-align:center;
-  padding:20px;
-}
-</style>
+<title>Solar Energy Pro V3.0</title>
+
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<link rel="stylesheet" href="./style.css">
+
+<script src="./app.js" defer></script>
 </head>
 
 <body>
 
 <header>
-  <div style="font-size:50px">☀️</div>
-  <h1 data-t="title"></h1>
-  <p>Solar Energy Pro V2.0</p>
-  <button class="secondary" onclick="toggleLang()" id="language">English</button>
-  <button class="secondary" onclick="toggleDark()">🌙 / ☀️</button>
+  <img src="./icon-192.png"
+       width="80"
+       height="80"
+       alt="Solar Pro">
+
+  <h1 data-ar="حاسبة الطاقة الشمسية"
+      data-en="Solar Energy Calculator">
+    حاسبة الطاقة الشمسية
+  </h1>
+
+  <p>Solar Energy Pro V3.0</p>
+
+  <div class="toolbar">
+
+    <button class="secondary"
+            onclick="toggleDark()">
+      ☀️ / 🌙
+    </button>
+
+    <button class="secondary"
+            id="languageButton"
+            onclick="toggleLanguage()">
+      English
+    </button>
+
+  </div>
 </header>
 
 <main>
 
-<section class="card">
-  <h2 data-t="devices"></h2>
-  <div id="devices"></div>
-  <button class="full" onclick="addDevice()" data-t="add"></button>
-</section>
+<nav class="navigation no-print">
 
-<section class="card">
-  <h2 data-t="settings"></h2>
+  <button data-target="dashboardPage"
+          onclick="showPage('dashboardPage')"
+          data-ar="الرئيسية"
+          data-en="Dashboard">
+    الرئيسية
+  </button>
 
-  <div class="grid">
-    <div>
-      <label data-t="sun"></label>
-      <input id="sun" type="number" value="5" min="0.1" max="24" step="0.1">
-    </div>
-    <div>
-      <label data-t="efficiency"></label>
-      <input id="eff" type="number" value="80" min="1" max="100">
-    </div>
-    <div>
-      <label data-t="production"></label>
-      <input id="production" type="number" value="5" min="0" step="0.1">
-    </div>
-    <div>
-      <label data-t="backup"></label>
-      <input id="backup" type="number" value="1" min="0" step="0.1">
-    </div>
-    <div>
-      <label data-t="price"></label>
-      <input id="price" type="number" value="0.15" min="0" step="0.01">
-    </div>
-    <div>
-      <label data-t="budget"></label>
-      <input id="budget" type="number" value="0" min="0" step="0.01">
-    </div>
+  <button data-target="devicesPage"
+          onclick="showPage('devicesPage')"
+          data-ar="الأجهزة"
+          data-en="Devices">
+    الأجهزة
+  </button>
+
+  <button data-target="solarPage"
+          onclick="showPage('solarPage')"
+          data-ar="الطاقة الشمسية"
+          data-en="Solar Energy">
+    الطاقة الشمسية
+  </button>
+
+  <button data-target="costPage"
+          onclick="showPage('costPage')"
+          data-ar="التكاليف"
+          data-en="Costs">
+    التكاليف
+  </button>
+
+  <button data-target="projectsPage"
+          onclick="showPage('projectsPage')"
+          data-ar="المشاريع"
+          data-en="Projects">
+    المشاريع
+  </button>
+
+</nav>
+
+<!-- DASHBOARD -->
+
+<section id="dashboardPage" data-page>
+
+<div class="card dashboard">
+
+  <h2 data-ar="لوحة التحكم"
+      data-en="Dashboard">
+    لوحة التحكم
+  </h2>
+
+  <p data-ar="الاستهلاك اليومي"
+     data-en="Daily Consumption">
+    الاستهلاك اليومي
+  </p>
+
+  <div id="daily" class="hero-value">
+    0.00 kWh
   </div>
 
-  <button class="full" onclick="calculate(true)" data-t="calculate"></button>
-</section>
-
-<section class="card result">
-  <h2 data-t="results"></h2>
-
   <div class="grid">
 
     <div class="tile">
-      <span data-t="daily"></span>
-      <div class="value" id="daily">0</div>
-    </div>
-
-    <div class="tile">
-      <span data-t="monthly"></span>
+      <span data-ar="الاستهلاك الشهري"
+            data-en="Monthly Consumption">
+        الاستهلاك الشهري
+      </span>
       <div class="value" id="monthly">0</div>
     </div>
 
     <div class="tile">
-      <span data-t="yearly"></span>
+      <span data-ar="الاستهلاك السنوي"
+            data-en="Annual Consumption">
+        الاستهلاك السنوي
+      </span>
       <div class="value" id="yearly">0</div>
     </div>
 
     <div class="tile">
-      <span data-t="load"></span>
-      <div class="value" id="load">0</div>
+      <span data-ar="إجمالي الأحمال"
+            data-en="Connected Load">
+        إجمالي الأحمال
+      </span>
+      <div class="value" id="connectedLoad">0</div>
     </div>
 
     <div class="tile">
-      <span data-t="solar"></span>
-      <div class="value" id="solar">0</div>
+      <span data-ar="نسبة تغطية الطاقة اليومية"
+            data-en="Daily Energy Coverage">
+        نسبة تغطية الطاقة اليومية
+      </span>
+      <div class="value" id="coverage">0%</div>
     </div>
 
     <div class="tile">
-      <span data-t="storage"></span>
-      <div class="value" id="storage">0</div>
+      <span data-ar="الإنتاج الشمسي اليومي"
+            data-en="Daily Solar Production">
+        الإنتاج الشمسي اليومي
+      </span>
+      <div class="value" id="production">0</div>
     </div>
 
     <div class="tile">
-      <span data-t="coverage"></span>
-      <div class="value" id="coverage">0</div>
-    </div>
-
-    <div class="tile">
-      <span data-t="bill"></span>
-      <div class="value" id="bill">0</div>
-    </div>
-
-    <div class="tile">
-      <span data-t="balance"></span>
+      <span data-ar="فائض أو عجز الطاقة"
+            data-en="Energy Balance">
+        فائض أو عجز الطاقة
+      </span>
       <div class="value" id="balance">0</div>
-    </div>
-
-    <div class="tile">
-      <span data-t="cost"></span>
-      <div class="value" id="cost">0</div>
     </div>
 
   </div>
 
-  <p><small data-t="note"></small></p>
+</div>
+
+<div class="card">
+
+  <h2 data-ar="توزيع استهلاك الكهرباء"
+      data-en="Energy Consumption Breakdown">
+    توزيع استهلاك الكهرباء
+  </h2>
+
+  <div id="chart"></div>
+
+</div>
+
+<div class="card no-print">
+
+  <button class="full"
+          onclick="showPage('devicesPage')"
+          data-ar="إضافة الأجهزة الكهربائية"
+          data-en="Add Electrical Devices">
+    إضافة الأجهزة الكهربائية
+  </button>
+
+  <button class="full"
+          onclick="printReport()"
+          data-ar="طباعة التقرير / حفظ PDF"
+          data-en="Print Report / Save PDF">
+    طباعة التقرير / حفظ PDF
+  </button>
+
+</div>
+
 </section>
 
-<section class="card">
-  <button class="full" onclick="saveData()" data-t="save"></button>
-  <button class="full" onclick="loadData()" data-t="restore"></button>
+<!-- DEVICES -->
+
+<section id="devicesPage" data-page hidden>
+
+<div class="card">
+
+  <h2 data-ar="مكتبة الأجهزة الكهربائية"
+      data-en="Electrical Device Library">
+    مكتبة الأجهزة الكهربائية
+  </h2>
+
+  <select id="deviceLibrary"></select>
+
+  <button class="full"
+          onclick="addFromLibrary()"
+          data-ar="إضافة من المكتبة"
+          data-en="Add From Library">
+    إضافة من المكتبة
+  </button>
+
+  <p class="muted"
+     data-ar="قدرات الأجهزة افتراضية وقابلة للتعديل."
+     data-en="Device wattages are editable estimates.">
+    قدرات الأجهزة افتراضية وقابلة للتعديل.
+  </p>
+
+</div>
+
+<div class="card">
+
+  <h2 data-ar="الأجهزة الكهربائية"
+      data-en="Electrical Devices">
+    الأجهزة الكهربائية
+  </h2>
+
+  <div id="devices"></div>
+
+  <button class="full"
+          onclick="addDevice()"
+          data-ar="+ إضافة جهاز مخصص"
+          data-en="+ Add Custom Device">
+    + إضافة جهاز مخصص
+  </button>
+
+</div>
+
+<button class="full no-print"
+        onclick="showPage('dashboardPage')"
+        data-ar="عرض النتائج"
+        data-en="View Results">
+  عرض النتائج
+</button>
+
+</section>
+
+<!-- SOLAR ENERGY -->
+
+<section id="solarPage" data-page hidden>
+
+<div class="card">
+
+  <h2 data-ar="إعدادات الطاقة الشمسية"
+      data-en="Solar Energy Settings">
+    إعدادات الطاقة الشمسية
+  </h2>
+
+  <label for="sunHours"
+         data-ar="ساعات الشمس المكافئة يومياً"
+         data-en="Peak Sun Hours per Day">
+    ساعات الشمس المكافئة يومياً
+  </label>
+
+  <input id="sunHours"
+         type="number"
+         min="0" max="24"
+         step="0.1" value="5">
+
+  <label for="efficiency"
+         data-ar="كفاءة النظام %"
+         data-en="System Efficiency %">
+    كفاءة النظام %
+  </label>
+
+  <input id="efficiency"
+         type="number"
+         min="1" max="100"
+         value="80">
+
+  <label for="solarCapacity"
+         data-ar="القدرة الشمسية المفترضة kW"
+         data-en="Assumed Solar Capacity kW">
+    القدرة الشمسية المفترضة kW
+  </label>
+
+  <input id="solarCapacity"
+         type="number"
+         min="0" step="0.1"
+         value="1">
+
+  <label for="backupDays"
+         data-ar="عدد أيام الطاقة الاحتياطية"
+         data-en="Backup Energy Days">
+    عدد أيام الطاقة الاحتياطية
+  </label>
+
+  <input id="backupDays"
+         type="number"
+         min="0" max="365"
+         step="0.5" value="1">
+
+</div>
+
+<div class="card dashboard">
+
+  <h2 data-ar="نتائج دراسة الطاقة"
+      data-en="Energy Study Results">
+    نتائج دراسة الطاقة
+  </h2>
+
+  <div class="grid">
+
+    <div class="tile">
+
+      <span data-ar="القدرة الشمسية النظرية"
+            data-en="Theoretical Solar Capacity">
+        القدرة الشمسية النظرية
+      </span>
+
+      <div class="value" id="solarRequired">
+        0 kW
+      </div>
+
+    </div>
+
+    <div class="tile">
+
+      <span data-ar="الطاقة الاحتياطية المطلوبة"
+            data-en="Backup Energy Required">
+        الطاقة الاحتياطية المطلوبة
+      </span>
+
+      <div class="value" id="backupEnergy">
+        0 kWh
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div class="card notice">
+
+  <p data-ar="هذه الحسابات تقديرية لدراسة الطاقة فقط. الطاقة الاحتياطية لا تعني السعة الفعلية للبطاريات. اختيار المعدات والتركيب يحتاج إلى مختص كهربائي."
+     data-en="These are energy planning estimates only. Backup energy is not actual battery capacity. Equipment selection and installation require a qualified electrical professional.">
+    هذه الحسابات تقديرية لدراسة الطاقة فقط.
+  </p>
+
+</div>
+
+</section>
+
+<!-- COSTS -->
+
+<section id="costPage" data-page hidden>
+
+<div class="card">
+
+  <h2 data-ar="الدولة والعملة"
+      data-en="Country and Currency">
+    الدولة والعملة
+  </h2>
+
+  <label for="country"
+         data-ar="الدولة"
+         data-en="Country">
+    الدولة
+  </label>
+
+  <select id="country">
+
+    <option value="US"
+            data-ar="الولايات المتحدة"
+            data-en="United States">
+      الولايات المتحدة
+    </option>
+
+    <option value="SD"
+            data-ar="السودان"
+            data-en="Sudan">
+      السودان
+    </option>
+
+    <option value="SA"
+            data-ar="السعودية"
+            data-en="Saudi Arabia">
+      السعودية
+    </option>
+
+    <option value="AE"
+            data-ar="الإمارات"
+            data-en="United Arab Emirates">
+      الإمارات
+    </option>
+
+    <option value="EG"
+            data-ar="مصر"
+            data-en="Egypt">
+      مصر
+    </option>
+
+    <option value="DE"
+            data-ar="ألمانيا"
+            data-en="Germany">
+      ألمانيا
+    </option>
+
+  </select>
+
+  <label for="currency"
+         data-ar="العملة"
+         data-en="Currency">
+    العملة
+  </label>
+
+  <select id="currency">
+    <option value="USD">USD</option>
+    <option value="SDG">SDG</option>
+    <option value="SAR">SAR</option>
+    <option value="AED">AED</option>
+    <option value="EGP">EGP</option>
+    <option value="EUR">EUR</option>
+  </select>
+
+  <label for="tariff"
+         data-ar="سعر الكهرباء لكل kWh"
+         data-en="Electricity Price per kWh">
+    سعر الكهرباء لكل kWh
+  </label>
+
+  <input id="tariff"
+         type="number"
+         min="0" step="0.01"
+         value="0.15">
+
+  <label for="projectCost"
+         data-ar="تكلفة المشروع الإجمالية"
+         data-en="Total Project Cost">
+    تكلفة المشروع الإجمالية
+  </label>
+
+  <input id="projectCost"
+         type="number"
+         min="0" step="0.01"
+         value="0">
+
+  <p class="muted"
+     data-ar="أدخل الأسعار بالعملة المختارة. لا يوجد تحويل تلقائي للعملات."
+     data-en="Enter prices in the selected currency. No automatic currency conversion.">
+    أدخل الأسعار بالعملة المختارة.
+  </p>
+
+</div>
+
+<div class="card dashboard">
+
+  <h2 data-ar="الدراسة الاقتصادية"
+      data-en="Economic Analysis">
+    الدراسة الاقتصادية
+  </h2>
+
+  <div class="grid">
+
+    <div class="tile">
+      <span data-ar="تكلفة الكهرباء الشهرية"
+            data-en="Monthly Electricity Cost">
+        تكلفة الكهرباء الشهرية
+      </span>
+      <div class="value" id="monthlyCost">0</div>
+    </div>
+
+    <div class="tile">
+      <span data-ar="تكلفة الكهرباء السنوية"
+            data-en="Annual Electricity Cost">
+        تكلفة الكهرباء السنوية
+      </span>
+      <div class="value" id="yearlyCost">0</div>
+    </div>
+
+    <div class="tile">
+      <span data-ar="تكلفة المشروع"
+            data-en="Project Cost">
+        تكلفة المشروع
+      </span>
+      <div class="value" id="totalCost">0</div>
+    </div>
+
+    <div class="tile">
+      <span data-ar="التوفير السنوي النظري"
+            data-en="Theoretical Annual Savings">
+        التوفير السنوي النظري
+      </span>
+      <div class="value" id="savings">0</div>
+    </div>
+
+    <div class="tile">
+      <span data-ar="فترة الاسترداد النظرية"
+            data-en="Theoretical Payback Period">
+        فترة الاسترداد النظرية
+      </span>
+      <div class="value" id="payback">0</div>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="card notice">
+
+  <p data-ar="التوفير تقديري ويفترض الاستفادة من الطاقة المنتجة حتى حدود الاستهلاك اليومي. لا يشمل الصيانة أو الرسوم الثابتة أو تغير الأسعار أو اختلاف أوقات الإنتاج والاستهلاك."
+     data-en="Savings assume solar energy offsets daily consumption. Maintenance, fixed charges, price changes and production timing are excluded.">
+    التوفير المالي تقديري.
+  </p>
+
+</div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projectsPage" data-page hidden>
+
+<div class="card">
+
+  <h2 data-ar="حفظ مشروع جديد"
+      data-en="Save New Project">
+    حفظ مشروع جديد
+  </h2>
+
+  <label for="projectName"
+         data-ar="اسم المشروع"
+         data-en="Project Name">
+    اسم المشروع
+  </label>
+
+  <input id="projectName"
+         type="text"
+         maxlength="100">
+
+  <button class="full"
+          onclick="saveProject()"
+          data-ar="حفظ المشروع"
+          data-en="Save Project">
+    حفظ المشروع
+  </button>
+
+</div>
+
+<div class="card">
+
+  <h2 data-ar="المشاريع المحفوظة"
+      data-en="Saved Projects">
+    المشاريع المحفوظة
+  </h2>
+
+  <div id="projects"></div>
+
+  <p class="muted"
+     data-ar="المشاريع محفوظة محلياً على هذا الجهاز."
+     data-en="Projects are stored locally on this device.">
+    المشاريع محفوظة محلياً على هذا الجهاز.
+  </p>
+
+</div>
+
 </section>
 
 </main>
 
-<footer>Solar Energy Pro © 2026</footer>
+<footer>
+  Solar Energy Pro © 2026
+  <p>Version 3.0</p>
+</footer>
 
-<script>
-let lang="ar";
-
-const words={
- ar:{
-  title:"حاسبة الطاقة الشمسية",
-  devices:"الأجهزة الكهربائية",
-  add:"+ إضافة جهاز",
-  name:"اسم الجهاز",
-  watts:"الواط",
-  qty:"العدد",
-  hours:"الساعات",
-  remove:"حذف",
-  settings:"إعدادات الطاقة والتكلفة",
-  sun:"ساعات الشمس الفعالة",
-  efficiency:"الكفاءة التقديرية %",
-  production:"الإنتاج اليومي المتوقع kWh",
-  backup:"أيام الاحتياطي",
-  price:"سعر الكهرباء $/kWh",
-  budget:"تكلفة المشروع المقدرة $",
-  calculate:"احسب النتائج",
-  results:"نتائج الحساب",
-  daily:"الاستهلاك اليومي",
-  monthly:"الاستهلاك الشهري",
-  yearly:"الاستهلاك السنوي",
-  load:"إجمالي قدرة الأجهزة",
-  solar:"القدرة الشمسية النظرية",
-  storage:"الطاقة الاحتياطية المطلوبة",
-  coverage:"نسبة تغطية الاستهلاك",
-  bill:"تكلفة الكهرباء الشهرية",
-  balance:"فائض أو عجز الطاقة اليومي",
-  cost:"تكلفة المشروع المدخلة",
-  save:"حفظ الحسابات",
-  restore:"استرجاع الحسابات",
-  saved:"تم حفظ البيانات",
-  empty:"لا توجد بيانات محفوظة",
-  error:"يرجى إدخال قيم صحيحة",
-  failed:"تعذر حفظ أو استرجاع البيانات",
-  note:"الحسابات تقديرية لدراسة الاستهلاك والطاقة والتكلفة فقط. نسبة التغطية مبنية على إجمالي الطاقة اليومية ولا تعني الاستقلال عن الشبكة. اختيار المعدات والتركيب يحتاج إلى مختص كهربائي."
- },
- en:{
-  title:"Solar Energy Calculator",
-  devices:"Electrical Appliances",
-  add:"+ Add Appliance",
-  name:"Appliance Name",
-  watts:"Watts",
-  qty:"Quantity",
-  hours:"Hours",
-  remove:"Remove",
-  settings:"Energy & Cost Settings",
-  sun:"Peak Sun Hours",
-  efficiency:"Estimated Efficiency %",
-  production:"Expected Daily Production kWh",
-  backup:"Backup Days",
-  price:"Electricity Price $/kWh",
-  budget:"Estimated Project Cost $",
-  calculate:"Calculate Results",
-  results:"Calculation Results",
-  daily:"Daily Consumption",
-  monthly:"Monthly Consumption",
-  yearly:"Annual Consumption",
-  load:"Total Connected Load",
-  solar:"Theoretical Solar Capacity",
-  storage:"Backup Energy Demand",
-  coverage:"Energy Coverage",
-  bill:"Monthly Electricity Cost",
-  balance:"Daily Energy Surplus or Deficit",
-  cost:"Entered Project Cost",
-  save:"Save Calculations",
-  restore:"Restore Calculations",
-  saved:"Data saved successfully",
-  empty:"No saved data",
-  error:"Please enter valid values",
-  failed:"Unable to save or restore data",
-  note:"Estimates are for energy and cost planning only. Coverage compares daily energy totals and does not guarantee grid independence. Equipment selection and installation require a qualified electrical professional."
- }
-};
-
-function t(key){
- return words[lang][key];
-}
-
-function translate(){
- document.documentElement.lang=lang;
- document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-
- document.querySelectorAll("[data-t]").forEach(el=>{
-  el.textContent=t(el.dataset.t);
- });
-
- document.getElementById("language").textContent=
- lang==="ar"?"English":"العربية";
-}
-
-function toggleLang(){
- lang=lang==="ar"?"en":"ar";
- translate();
-}
-
-function toggleDark(){
- document.body.classList.toggle("dark");
-}
-
-function addDevice(data={}){
- const div=document.createElement("div");
- div.className="device";
-
- div.innerHTML=`
-  <label data-t="name"></label>
-  <input class="name" type="text">
-
-  <div class="fields">
-   <div>
-    <label data-t="watts"></label>
-    <input class="watts" type="number" min="0" step="any">
-   </div>
-   <div>
-    <label data-t="qty"></label>
-    <input class="qty" type="number" min="1" step="1">
-   </div>
-   <div>
-    <label data-t="hours"></label>
-    <input class="hours" type="number" min="0" max="24" step="any">
-   </div>
-  </div>
-
-  <button class="remove" data-t="remove"
-  onclick="this.parentElement.remove();calculate()">
-  </button>
- `;
-
- div.querySelector(".name").value=data.name??"";
- div.querySelector(".watts").value=data.watts??100;
- div.querySelector(".qty").value=data.qty??1;
- div.querySelector(".hours").value=data.hours??1;
-
- document.getElementById("devices").appendChild(div);
- translate();
- calculate();
-}
-
-function get(id){
- return Number(document.getElementById(id).value);
-}
-
-function output(id,value,unit){
- document.getElementById(id).textContent=
- value.toFixed(2)+" "+unit;
-}
-
-function readDevices(){
- return [...document.querySelectorAll(".device")].map(d=>({
-  name:d.querySelector(".name").value,
-  watts:Number(d.querySelector(".watts").value),
-  qty:Number(d.querySelector(".qty").value),
-  hours:Number(d.querySelector(".hours").value)
- }));
-}
-
-function calculate(showError=false){
- const valid=[...document.querySelectorAll('input[type="number"]')]
- .every(el=>el.value!=="" &&
- el.checkValidity() &&
- Number.isFinite(Number(el.value)));
-
- if(!valid){
-  document.querySelectorAll(".value").forEach(el=>{
-   el.textContent="—";
-  });
-  if(showError)alert(t("error"));
-  return false;
- }
-
- let energy=0;
- let load=0;
-
- readDevices().forEach(d=>{
-  energy+=d.watts*d.qty*d.hours;
-  load+=d.watts*d.qty;
- });
-
- const daily=energy/1000;
- const monthly=daily*30;
- const solar=daily/(get("sun")*get("eff")/100);
- const production=get("production");
-
- output("daily",daily,"kWh");
- output("monthly",monthly,"kWh");
- output("yearly",daily*365,"kWh");
- output("load",load,"W");
- output("solar",solar,"kW");
- output("storage",daily*get("backup"),"kWh");
- output("coverage",daily>0?
- Math.min(100,production/daily*100):0,"%");
- output("bill",monthly*get("price"),"$");
- output("balance",production-daily,"kWh");
- output("cost",get("budget"),"$");
-
- return true;
-}
-
-function saveData(){
- if(!calculate(true))return;
-
- try{
-  const settings={};
-
-  ["sun","eff","production","backup","price","budget"]
-  .forEach(id=>settings[id]=get(id));
-
-  localStorage.setItem("solarProV2",JSON.stringify({
-   devices:readDevices(),
-   settings,
-   lang,
-   dark:document.body.classList.contains("dark")
-  }));
-
-  alert(t("saved"));
- }catch(e){
-  alert(t("failed"));
- }
-}
-
-function loadData(){
- try{
-  const raw=localStorage.getItem("solarProV2");
-
-  if(!raw){
-   alert(t("empty"));
-   return;
-  }
-
-  const data=JSON.parse(raw);
-
-  lang=data.lang==="en"?"en":"ar";
-  document.body.classList.toggle("dark",Boolean(data.dark));
-
-  Object.entries(data.settings).forEach(([id,value])=>{
-   const el=document.getElementById(id);
-   if(el)el.value=value;
-  });
-
-  document.getElementById("devices").innerHTML="";
-  data.devices.forEach(d=>addDevice(d));
-
-  translate();
-  calculate();
-
- }catch(e){
-  alert(t("failed"));
- }
-}
-
-document.addEventListener("input",e=>{
- if(e.target.type==="number")calculate();
-});
-
-addDevice();
-translate();
-calculate();
-</script>
-<script>
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js")
-    .catch(console.error);
-}
-</script>
 </body>
 </html>
