@@ -1,0 +1,289 @@
+
+:root {
+  --primary: #16834b;
+  --header: #102b26;
+  --gold: #facc15;
+  --bg: #eef5f1;
+  --card: #ffffff;
+  --text: #17352b;
+  --muted: #64756b;
+  --border: #d5e4dc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body.dark {
+  --bg: #091c18;
+  --card: #17332c;
+  --text: #e9fff3;
+  --muted: #a7c5b7;
+  --border: #36594b;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background .2s;
+}
+
+header {
+  background: var(--header);
+  color: white;
+  padding: 28px 18px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 26px;
+  margin: 12px 0;
+}
+
+header p {
+  color: #a7d7bd;
+}
+
+.logo {
+  font-size: 48px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 15px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 18px #0000000a;
+}
+
+.card h2 {
+  font-size: 20px;
+  margin-top: 0;
+}
+
+.dashboard {
+  background: var(--header);
+  color: white;
+}
+
+.hero-value {
+  font-size: 38px;
+  font-weight: bold;
+  color: #86efac;
+  margin: 12px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tile {
+  background: #ffffff12;
+  padding: 16px;
+  border-radius: 14px;
+}
+
+.value {
+  color: #86efac;
+  font-size: 23px;
+  font-weight: bold;
+  margin-top: 12px;
+  direction: ltr;
+  overflow-wrap: anywhere;
+}
+
+label {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: 14px;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 16px;
+}
+
+input:focus, select:focus {
+  outline: 2px solid var(--primary);
+}
+
+button {
+  border: none;
+  padding: 13px 16px;
+  border-radius: 11px;
+  background: var(--primary);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:active {
+  opacity: .8;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.secondary {
+  background: #ffffff20;
+}
+
+.full {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.remove {
+  background: #b83d3d;
+  margin-top: 12px;
+}
+
+.device {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.navigation {
+  display: flex;
+  overflow-x: auto;
+  gap: 8px;
+  padding: 10px 0;
+  margin-bottom: 12px;
+}
+
+.navigation button {
+  white-space: nowrap;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.navigation button.active {
+  background: var(--primary);
+  color: white;
+}
+
+.chart-row {
+  margin: 16px 0;
+}
+
+.chart-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 7px;
+}
+
+.chart-track {
+  height: 14px;
+  background: var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.chart-bar {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 20px;
+  transition: width .3s;
+}
+
+.project {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.notice {
+  padding: 14px;
+  background: #facc1515;
+  border: 1px solid #d4a72c;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  color: var(--muted);
+}
+
+@media (max-width: 360px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 12px;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+
+  header, footer, button,
+  .navigation, .no-print {
+    display: none !important;
+  }
+
+  .card {
+    box-shadow: none;
+    border: 1px solid #ddd;
+    break-inside: avoid;
+  }
+
+  .dashboard, .tile {
+    background: white;
+    color: black;
+  }
+
+  .value, .hero-value {
+    color: black;
+  }
+}
