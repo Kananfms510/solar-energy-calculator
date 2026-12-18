@@ -1,99 +1,23 @@
-
-const CACHE_NAME = "solar-pro-v3.1";
-
-const FILES = [
-  "./",
-  "./index.html",
-  "./style.css",
-  "./app.js",
-  "./manifest.json",
-  "./icon-192.png",
-  "./icon-512.png",
-  "./privacy.html"
-];
-
-self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache =>
-        cache.addAll(
-          FILES.map(file =>
-            new Request(file, { cache: "reload" })
-          )
-        )
-      )
-      .then(() => self.skipWaiting())
-  );
-});
-
-self.addEventListener("activate", event => {
-  event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(
-        keys
-          .filter(key =>
-            key.startsWith("solar-pro-") &&
-            key !== CACHE_NAME
-          )
-          .map(key => caches.delete(key))
-      ))
-      .then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener("fetch", event => {
-  const request = event.request;
-
-  if (
-    request.method !== "GET" ||
-    new URL(request.url).origin !== self.location.origin ||
-    !request.url.startsWith(self.registration.scope)
-  ) {
-    return;
-  }
-
-  event.respondWith(
-    caches.open(CACHE_NAME).then(async cache => {
-
-      if (request.mode === "navigate") {
-        try {
-          const response = await fetch(request);
-
-          if (response.ok) {
-            await cache.put(request, response.clone());
-            return response;
-          }
-        } catch (error) {
-          console.log("Offline mode");
-        }
-
-        return (
-          await cache.match("./index.html") ||
-          new Response("Offline", { status: 503 })
-        );
-      }
-
-      const cached = await cache.match(request);
-
-      if (cached) {
-        return cached;
-      }
-
-      try {
-        const response = await fetch(request);
-
-        if (response.ok) {
-          await cache.put(request, response.clone());
-        }
-
-        return response;
-
-      } catch (error) {
-        return new Response("Offline", {
-          status: 503
-        });
-      }
-
-    })
-  );
+"use strict";
+const CACHE="kanan-v31-production-cache-1";
+const ASSETS=["./index.html","./style-v31.css","./calculator-v31.js","./app-v31.js","./manifest.json","./privacy.html","./icon-192.png","./icon-512.png","./cover-v31.png","./project-backup-v31.js"];
+if(new URL(self.registration.scope).pathname!=="/solar-energy-calculator/")throw Error("Wrong app scope");
+const urls=ASSETS.map(path=>new URL(path,self.registration.scope).href);
+self.addEventListener("install",event=>event.waitUntil((async()=>{
+ const cache=await caches.open(CACHE);await cache.addAll(urls.map(url=>new Request(url,{cache:"reload"})));await self.skipWaiting()
+})()));
+self.addEventListener("activate",event=>event.waitUntil((async()=>{
+ const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith("kanan-v31-production-cache-")&&k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim()
+})()));
+self.addEventListener("fetch",event=>{
+ const req=event.request,url=new URL(req.url),scope=new URL(self.registration.scope);
+ if(req.method!=="GET"||url.origin!==scope.origin||!url.pathname.startsWith(scope.pathname))return;
+ // Serve a consistent version of the app shell; unlisted paths use the network.
+ if(req.mode==="navigate"){
+  const target=url.pathname===scope.pathname?new URL("index.html",scope).href:url.origin+url.pathname;
+  if(!urls.includes(target))return;
+  event.respondWith((async()=>{const cache=await caches.open(CACHE);return await cache.match(target)||fetch(req)})());return
+ }
+ const target=url.origin+url.pathname;
+ if(urls.includes(target)){event.respondWith((async()=>{const cache=await caches.open(CACHE);return await cache.match(target)||fetch(req)})())}
 });
