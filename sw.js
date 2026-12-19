@@ -1,13 +1,13 @@
 "use strict";
-const CACHE="kanan-v31-production-cache-1";
-const ASSETS=["./index.html","./style-v31.css","./calculator-v31.js","./app-v31.js","./manifest.json","./privacy.html","./icon-192.png","./icon-512.png","./cover-v31.png","./project-backup-v31.js"];
-if(new URL(self.registration.scope).pathname!=="/solar-energy-calculator/")throw Error("Wrong app scope");
+const CACHE="kanan-v33-production-cache-1";
+const ASSETS=["./index.html","./style-v33.css","./calculator-v33.js","./app-v33.js","./manifest.json","./privacy.html","./icon-192.png","./icon-512.png","./cover-v32.png","./project-backup-v33.js"];
+if(new URL(self.registration.scope).pathname!=="/solar-energy-calculator/")throw Error("Wrong production app scope");
 const urls=ASSETS.map(path=>new URL(path,self.registration.scope).href);
 self.addEventListener("install",event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);await cache.addAll(urls.map(url=>new Request(url,{cache:"reload"})));await self.skipWaiting()
 })()));
 self.addEventListener("activate",event=>event.waitUntil((async()=>{
- const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith("kanan-v31-production-cache-")&&k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim()
+ const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith("kanan-v33-production-cache-")&&k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim()
 })()));
 self.addEventListener("fetch",event=>{
  const req=event.request,url=new URL(req.url),scope=new URL(self.registration.scope);
