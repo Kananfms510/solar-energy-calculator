@@ -14,7 +14,14 @@
 
 ## Launch App | تشغيل التطبيق
 https://kananfms510.github.io/solar-energy-calculator/
+📘 User Guide | دليل الاستخدام
 
+- "دليل الاستخدام باللغة العربية (PDF)" (https://kananfms510.github.io/solar-energy-calculator/Kanan-Solar-Pro-V3.3-User-Guide-AR.pdf)
+- "English User Guide (PDF)" (https://kananfms510.github.io/solar-energy-calculator/Kanan-Solar-Pro-V3.3-User-Guide-EN.pdf)
+
+يفتح التطبيق دليل الاستخدام تلقائياً حسب اللغة المختارة.
+
+The app automatically opens the user guide in the selected language.
 [Privacy Policy | سياسة الخصوصية](https://kananfms510.github.io/solar-energy-calculator/privacy.html)
 
 [Report an issue | الإبلاغ عن مشكلة](https://github.com/Kananfms510/solar-energy-calculator/issues)
