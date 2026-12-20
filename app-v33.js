@@ -159,11 +159,33 @@ function viewResults(){
  if(!renderResults())return;
  showPage("dashboardPage");
 }
+
+const PUBLIC_APP_URL="https://kananfms510.github.io/solar-energy-calculator/";
+function chromeInstallURL(userAgent=""){
+ // A user-clicked Android intent targets Chrome; other platforms keep HTTPS.
+ if(!/Android/i.test(userAgent))return PUBLIC_APP_URL;
+ return "intent://kananfms510.github.io/solar-energy-calculator/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(PUBLIC_APP_URL)+";end";
+}
+function setupInstallLinks(){
+ $("openChrome").href=chromeInstallURL(navigator.userAgent||"");
+ $("openSafari").href=PUBLIC_APP_URL;
+ $("copyInstallLink").onclick=copyInstallURL;
+}
+async function copyInstallURL(){
+ try{
+  if(!navigator.clipboard?.writeText)throw new Error("Clipboard unavailable");
+  await navigator.clipboard.writeText(PUBLIC_APP_URL);
+  text("installLinkStatus",tr("تم نسخ رابط التطبيق.","App link copied."));
+ }catch{
+  text("installLinkStatus",tr("تعذر النسخ التلقائي. اضغط مطولاً على زر رابط Safari لنسخ الرابط.","Could not copy automatically. Long-press the Safari link to copy the URL."));
+ }
+}
 function savePrefs(){try{localStorage.setItem(PREF,JSON.stringify({lang,dark,mode}))}catch{}}
 function translate(){
  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  document.querySelectorAll("[data-ar][data-en]").forEach(el=>el.textContent=el.dataset[lang]);
  const guide=$("userGuide");guide.href=tr("./Kanan-Solar-Pro-V3.3-User-Guide-AR.pdf","./Kanan-Solar-Pro-V3.3-User-Guide-EN.pdf");guide.hreflang=lang;
+ text("installLinkStatus","");
  text("languageButton",tr("English","العربية"));
  $("themeButton").setAttribute("aria-label",tr("تبديل المظهر","Toggle theme"));
  $("themeButton").setAttribute("aria-pressed",String(dark));
@@ -358,7 +380,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  }
  try{const p=JSON.parse(localStorage.getItem(PREF)||"{}");lang=p.lang==="en"?"en":"ar";dark=Boolean(p.dark);mode=p.mode==="advanced"?"advanced":"simple"}catch{}
  document.body.classList.toggle("dark",dark);applyMode();
- fillSelectors();applySettings();
+ fillSelectors();applySettings();setupInstallLinks();
  $("languageButton").onclick=()=>{if(!valid()){setStatus(tr("صحح القيم الرقمية قبل تغيير اللغة.","Fix invalid fields before changing language."));return}lang=lang==="ar"?"en":"ar";translate()};
  $("themeButton").onclick=()=>{dark=!dark;document.body.classList.toggle("dark",dark);$("themeButton").setAttribute("aria-pressed",String(dark));savePrefs()};
  document.querySelectorAll("[data-target],[data-jump]").forEach(b=>b.onclick=()=>showPage(b.dataset.target||b.dataset.jump));

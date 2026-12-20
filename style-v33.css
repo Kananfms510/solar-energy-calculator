@@ -142,5 +142,14 @@ body.dark .install-help summary{color:var(--mint)}
 .install-platform li+li{margin-top:7px}
 .install-note{font-size:12px;color:var(--muted);margin:0;padding:0 14px 12px;line-height:1.6}
 @media(max-width:600px){.install-help-grid{grid-template-columns:minmax(0,1fr)}}
-@media(display-mode:standalone){.install-help{display:none}}
 @media print{.install-help{display:none!important}}
+
+/* Direct install links are intentionally available even in standalone mode. */
+.install-browser-link{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:9px 10px;margin:0 0 12px;background:var(--green);color:white;border:1px solid var(--green);border-radius:10px;text-decoration:none;font-size:14px;font-weight:650;line-height:1.4}
+.install-browser-link:hover{filter:brightness(1.06)}
+.install-link-fallback{padding:0 12px 8px}
+.install-link-fallback button{width:100%;min-height:44px;font-weight:650}
+#installLinkStatus{color:var(--green);font-size:13px;margin:9px 2px}
+body.dark #installLinkStatus{color:var(--mint)}
+#installLinkStatus:empty{display:none}
+.install-link-fallback .install-note{padding:10px 2px 0}
