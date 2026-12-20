@@ -164,10 +164,15 @@ const PUBLIC_APP_URL="https://kananfms510.github.io/solar-energy-calculator/";
 function chromeInstallURL(userAgent=""){
  // A user-clicked Android intent targets Chrome; other platforms keep HTTPS.
  if(!/Android/i.test(userAgent))return PUBLIC_APP_URL;
- return "intent://kananfms510.github.io/solar-energy-calculator/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(PUBLIC_APP_URL)+";end";
+ return "intent://kananfms510.github.io/solar-energy-calculator/#Intent;scheme=https;package=com.android.chrome;action=android.intent.action.VIEW;S.browser_fallback_url="+encodeURIComponent(PUBLIC_APP_URL)+";end";
 }
 function setupInstallLinks(){
- $("openChrome").href=chromeInstallURL(navigator.userAgent||"");
+ const ua=navigator.userAgent||"";
+ const chrome=$("openChrome");
+ chrome.href=chromeInstallURL(ua);
+ // Avoid a new tab or popup for the Android intent. The host still decides
+ // whether to launch Chrome externally or follow the HTTPS fallback.
+ chrome.target=/Android/i.test(ua)?"_self":"_blank";
  $("openSafari").href=PUBLIC_APP_URL;
  $("copyInstallLink").onclick=copyInstallURL;
 }
@@ -177,7 +182,7 @@ async function copyInstallURL(){
   await navigator.clipboard.writeText(PUBLIC_APP_URL);
   text("installLinkStatus",tr("تم نسخ رابط التطبيق.","App link copied."));
  }catch{
-  text("installLinkStatus",tr("تعذر النسخ التلقائي. اضغط مطولاً على زر رابط Safari لنسخ الرابط.","Could not copy automatically. Long-press the Safari link to copy the URL."));
+  text("installLinkStatus",tr("تعذر النسخ التلقائي. اضغط مطولاً على رابط Safari أو انسخ الرابط من شريط العنوان.","Could not copy automatically. Long-press the Safari link or copy the URL from the address bar."));
  }
 }
 function savePrefs(){try{localStorage.setItem(PREF,JSON.stringify({lang,dark,mode}))}catch{}}
