@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#102b26">
 <title>Kanan Solar Pro V3.3</title>
 <link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180">
+<meta name="apple-mobile-web-app-title" content="Kanan Solar Pro">
 <link rel="manifest" href="./manifest.json">
 <link rel="stylesheet" href="./style-v33.css">
 <script src="./calculator-v33.js" defer></script>
@@ -18,10 +20,33 @@
   <div class="toolbar"><button id="languageButton" type="button">English</button><button id="themeButton" type="button" aria-pressed="false" aria-label="Toggle theme">☾ <span data-ar="المظهر" data-en="Theme">المظهر</span></button><a id="userGuide" class="user-guide-link" href="./Kanan-Solar-Pro-V3.3-User-Guide-AR.pdf" hreflang="ar" target="_blank" rel="noopener" data-ar="دليل الاستخدام" data-en="User Guide">دليل الاستخدام</a></div>
 </header>
 <main>
-<div class="mode-switch" role="group" aria-label="اختيار طريقة الاستخدام">
+<div id="modeSwitch" class="mode-switch" role="group" aria-label="اختيار طريقة الاستخدام">
 <button id="simpleMode" type="button" aria-pressed="true" data-ar="الاستخدام المبسط" data-en="Easy mode">الاستخدام المبسط</button>
 <button id="advancedMode" type="button" aria-pressed="false" data-ar="الوضع المتقدم" data-en="Advanced mode">الوضع المتقدم</button>
 </div>
+
+<details class="install-help" id="installHelp">
+  <summary id="installSummary" data-ar="تثبيت التطبيق على هاتفك" data-en="Install on your device">تثبيت التطبيق على هاتفك</summary>
+  <div class="install-help-grid">
+    <section class="install-platform">
+      <h3>Android · Chrome</h3>
+      <ol>
+        <li id="androidInstall1" data-ar="افتح الرابط الرسمي في Chrome مباشرة." data-en="Open the official app link directly in Chrome.">افتح الرابط الرسمي في Chrome مباشرة.</li>
+        <li data-ar="من قائمة ⋮ اختر Install app أو Install and create shortcut." data-en="In the ⋮ menu, select Install app or Install and create shortcut.">من قائمة ⋮ اختر Install app أو Install and create shortcut.</li>
+        <li data-ar="اضغط Install واتبع التعليمات." data-en="Select Install and follow the prompts.">اضغط Install واتبع التعليمات.</li>
+      </ol>
+    </section>
+    <section class="install-platform">
+      <h3>iPhone &amp; iPad · Safari</h3>
+      <ol>
+        <li id="appleInstall1" data-ar="افتح الرابط الرسمي في Safari مباشرة." data-en="Open the official app link directly in Safari.">افتح الرابط الرسمي في Safari مباشرة.</li>
+        <li data-ar="اضغط مشاركة (Share)، ثم إضافة إلى الشاشة الرئيسية (Add to Home Screen)." data-en="Tap Share, then Add to Home Screen.">اضغط مشاركة (Share)، ثم إضافة إلى الشاشة الرئيسية (Add to Home Screen).</li>
+        <li data-ar="فعّل Open as Web App إذا ظهر، ثم اضغط Add." data-en="Turn on Open as Web App if shown, then tap Add.">فعّل Open as Web App إذا ظهر، ثم اضغط Add.</li>
+      </ol>
+    </section>
+  </div>
+  <p class="install-note" data-ar="هذه نسخة ويب قابلة للتثبيت. احفظ نسخة احتياطية من مشاريعك قبل نقلها إلى جهاز آخر." data-en="This is an installable web app. Back up your projects before moving to another device.">هذه نسخة ويب قابلة للتثبيت. احفظ نسخة احتياطية من مشاريعك قبل نقلها إلى جهاز آخر.</p>
+</details>
 <nav id="advancedNav" class="navigation advanced-only" aria-label="Sections">
 <button data-target="dashboardPage" data-ar="الرئيسية" data-en="Overview">الرئيسية</button>
 <button data-target="devicesPage" data-ar="الأجهزة" data-en="Appliances">الأجهزة</button>

@@ -167,6 +167,7 @@ function translate(){
  text("languageButton",tr("English","العربية"));
  $("themeButton").setAttribute("aria-label",tr("تبديل المظهر","Toggle theme"));
  $("themeButton").setAttribute("aria-pressed",String(dark));
+ $("modeSwitch").setAttribute("aria-label",tr("اختيار طريقة الاستخدام","Choose the usage mode"));
  $("advancedNav").setAttribute("aria-label",tr("أقسام التطبيق","App sections"));
  $("simpleNav").setAttribute("aria-label",tr("خطوات الحساب","Calculator steps"));
  renderQuickDevices();$("quickStatus").textContent="";

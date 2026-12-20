@@ -1,14 +1,12 @@
-
 {
   "id": "./",
-  "name": "Solar Energy Pro V3.0",
-  "short_name": "Solar Pro",
-  "description": "حاسبة الطاقة الشمسية - Solar Energy Calculator",
+  "name": "Kanan Solar Pro",
+  "short_name": "Kanan Solar",
+  "description": "حاسبة استهلاك الطاقة للتعلم والتخطيط | Energy use calculator for learning and planning",
   "lang": "ar",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#eef5f1",
   "theme_color": "#102b26",
   "categories": [
