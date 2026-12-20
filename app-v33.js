@@ -163,6 +163,7 @@ function savePrefs(){try{localStorage.setItem(PREF,JSON.stringify({lang,dark,mod
 function translate(){
  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  document.querySelectorAll("[data-ar][data-en]").forEach(el=>el.textContent=el.dataset[lang]);
+ const guide=$("userGuide");guide.href=tr("./Kanan-Solar-Pro-V3.3-User-Guide-AR.pdf","./Kanan-Solar-Pro-V3.3-User-Guide-EN.pdf");guide.hreflang=lang;
  text("languageButton",tr("English","العربية"));
  $("themeButton").setAttribute("aria-label",tr("تبديل المظهر","Toggle theme"));
  $("themeButton").setAttribute("aria-pressed",String(dark));

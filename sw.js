@@ -1,6 +1,6 @@
 "use strict";
-const CACHE="kanan-v33-production-cache-3";
-const ASSETS=["./index.html","./style-v33.css","./calculator-v33.js","./app-v33.js","./manifest.json","./privacy.html","./icon-192.png","./icon-512.png","./cover-v33.png","./project-backup-v33.js","./Kanan-Solar-Pro-V3.3-User-Guide-AR-EN.pdf"];
+const CACHE="kanan-v33-production-cache-4";
+const ASSETS=["./index.html","./style-v33.css","./calculator-v33.js","./app-v33.js","./manifest.json","./privacy.html","./icon-192.png","./icon-512.png","./cover-v33.png","./project-backup-v33.js","./Kanan-Solar-Pro-V3.3-User-Guide-AR.pdf","./Kanan-Solar-Pro-V3.3-User-Guide-EN.pdf"];
 if(new URL(self.registration.scope).pathname!=="/solar-energy-calculator/")throw Error("Wrong production app scope");
 const urls=ASSETS.map(path=>new URL(path,self.registration.scope).href);
 self.addEventListener("install",event=>event.waitUntil((async()=>{
